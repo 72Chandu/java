@@ -1,0 +1,42 @@
+how to install maven and java in linux machine on aws cloud
+1. login aws cloud
+2.search: ec2
+3. click:launch the instance (Launch a virtual server)
+4. Name: maven_server
+quick start:aws
+instance type:t2_medium
+create key pair-> name:chandu, RSA, pem -> create key pair => security key is download in your system(.pem)
+create a security groups
+allow SSH traffic from
+allow HTTPS traffic from the internet
+allow HTTP traffic from the internet
+5. Launch instnce
+6. go to instance , now establish the
+click instance id ->click: connect ->click: SSH client
+
+open the downloaded security key with terminal ->
+in terminal
+    : chmod 400 "chandu.pem"
+next: ssh -i "chandu.pem" ec2-user ......
+#yes
+#pwd
+#whoami
+ec2-user
+#sudo yum install maven   => by default java is install with it
+#yes
+#mvn -v
+#java -v
+
+after work you can stop the instance from aws or you can delete it
+
+mvn archetype:generate -DgroupId=com.chandu -DartifactId=first-app -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.0 -DinteractiveMode=false
+
+This command tells Maven to automatically create a new Java project using a pre-built template (called an archetype), without asking you any interactive questions in the terminal.
+Here is what each part of the command means:
+mvn: Runs the Apache Maven tool.
+archetype:generate: Tells Maven to generate a new project structure from a template.
+-DgroupId=com.chandu: Defines your project's unique package group ID (usually your domain name in reverse).
+-DartifactId=first-app: Sets the name of your project folder and the final built artifact.
+-DarchetypeArtifactId=maven-archetype-quickstart: Chooses the standard, lightweight template for a basic Java application.
+-DarchetypeVersion=1.0: Specifies the version of the template to use.
+-DinteractiveMode=false: Tells Maven to use default values instead of pausing to ask you questions, making it run instantly.
