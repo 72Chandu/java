@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.1-basic-string-manipulation" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.1-handle-division-by-zero-using-try-catch-finally" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.1-iterate-and-print-an-arraylist-of-employee-names" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.2-basic-hashset-for-unique-city-names" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.2-product-inventory-management" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.2-string-reverse-using-stringbuilder" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.2-validate-user-age-input-with-custom-exception" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.3-basic-queue-implementation-for-customer-support" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.3-encapsulate-personal-information" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.4-abstraction-for-payment-methods" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.4-linkedlist-as-a-to-do-list" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.5-basic-hashmap-for-student-grades" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.5-polymorphism-in-animals" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/2.1-file-reading-with-checked-exception-handling" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/2.1-spliterator-example-with-a-product-list" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/2.2-linkedhashset-for-maintaining-order" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/2.2-simulate-banking-transaction-with-throws-and-unchecked-exception" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/2.3-detect-and-handle-duplicate-strings" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/2.3-polymorphism-in-transportation" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/2.3-treemap-for-sorted-student-data" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/2.4-arraydeque-for-browser-history-simulation" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/3.1-iterator-for-removing-elements" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/3.1-text-compression-simulation" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/3.2-dynamic-polymorphism-in-a-notification-system" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/3.2-treeset-for-sorted-product-data" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/project" vcs="Git" />
+  </component>
+</project>
