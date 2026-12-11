@@ -1,0 +1,103 @@
+Unnamed Classes and Instance Main Methods (Java 21 Preview)
+
+This feature was introduced to make Java easier for:
+
+Beginners
+Small programs
+Quick prototypes
+Coding practice
+Learning Java
+
+Before this feature, even a simple program required:
+
+public class Main {
+public static void main(String[] args) {
+System.out.println("Hello World");
+}
+}
+
+Lots of boilerplate just to print one line.
+Java now allows:
+
+void main() {
+System.out.println("Hello World");
+}
+
+Java secretly generates something similar to:
+class Main {
+void main() {
+System.out.println("Hello Java");
+}
+}
+You don't see it. Compiler handles it.
+------------------------------------------------------------------------------------------------------------------------------------------
+Why Instance Methods Are Useful?
+
+With static methods:
+public static void main(String[] args) {
+greet();
+}
+
+Helper also needs to be static.
+static void greet() {
+System.out.println("Hello");
+}
+
+New Approach
+void greet() {
+System.out.println("Hello");
+}
+void main() {
+greet();
+}
+No static everywhere.
+-----------------------------------------------------------------------------------------------------------------------------------------
+Suppose an API team wants to quickly test:
+JSON Parsing
+Date Formatting
+Database Queries
+Collection Operations
+
+Instead of creating:
+Class
+Static Main
+Static Methods
+
+they can directly write:
+void main() {
+testJson();
+}
+
+and run.
+
+How Compiler Thinks
+
+You write:
+void main() {
+System.out.println("Java");
+}
+
+Compiler internally behaves roughly like:
+
+class GeneratedClass {
+void main() {
+System.out.println("Java");
+}
+}
+
+Then creates object automatically.
+--------------------------------------------------------------------------------------------------------------------------------------
+Limitations
+
+This feature is intended mainly for:
+✅ Learning Java
+✅ Small Programs
+✅ Examples
+✅ Experimentation
+✅ Coding Practice
+
+Not typically used for:
+Spring Boot Applications
+Enterprise Applications
+Microservices
+Production Systems

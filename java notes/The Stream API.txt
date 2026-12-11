@@ -1,0 +1,83 @@
+The Stream API was introduced in Java 8 to process collections in a functional programming style.
+
+Before Java 8, we used loops:
+for(Employee emp : employees){
+if(emp.getSalary() > 50000){
+System.out.println(emp.getName());
+}
+}
+
+After Java 8:
+employees.stream().filter(emp -> emp.getSalary() > 50000).forEach(emp ->Sop(emp.getName()));
+
+What is a Stream?
+A Stream is a sequence of data that supports operations like:
+Filtering,Mapping,Sorting,Grouping,Aggregation,Searching
+
+Collection -> filter() -> map() -> collect()
+
+EX:
+List<String> names = Arrays.asList( "Rahul","Aman", "Ravi");
+Stream<String> stream = names.stream();
+names.stream().filter(name->name.startsWith("R"))
+ .map(String::toUpperCase).forEach(System.out::println);
+
+
+Source[Rahul,Aman,Ravi] ->filter()[Rahul,Ravi] ->map()[RAHUL,RAVI]->forEach() Print Output
+
+-------------------------------------------------------------------------------------------
+1. filter(): Used for filtering data. Returns only matching elements.
+Internally uses: Predicate<T>
+
+List<Integer> experience = List.of(2,5,8,1,10);
+experience.stream().filter(exp -> exp >= 5).forEach(System.out::println);
+[2,5,8,1,10]->[5,8,10]
+
+-------------------------------------------------------------------------------------------
+2. map(): Used to transform data.
+Internally uses: Function<T,R>
+names.stream().map(String::toUpperCase).forEach(System.out::println);
+
+List<Employee> employees =
+        List.of(new Employee("Rahul",60000),new Employee("Aman",40000),
+ new Employee("Neha",80000));
+
+employees.stream()         
+         .filter(emp ->emp.getSalary() > 50000) // Keep salary >50000
+
+         // Convert Employee -> Name
+         .map(Employee::getName).forEach(System.out::println);
+
+-------------------------------------------------------------------------------------------
+3. reduce(): Used to combine all values into one.
+
+List<Integer> num = List.of(10,20,30,40);
+int sum=num.stream().reduce(0,(a,b)->a+b);//(0+10=10)->(10+20=30)->(30+30=60)->(60+40=100)
+
+TotalOrderAmount=orders.stream().map(Order::getAmount).reduce(0.0,Double::sum);
+
+-------------------------------------------------------------------------------------------4. collect(): Used to collect stream result into: List,Set,Map,Grouping
+
+List<String>result=names.stream().filter(n-> n.startsWith("R")).collect(Collectors.toList());//[Rahul, Ravi] =>toList,toSet, joining
+
+Map<String,List<Employee>>result=
+employees.stream().collect(Collectors.groupingBy(Employee::getDepartment));
+
+-------------------------------------------------------------------------------------------
+Infinite Streams
+
+Stream.generate(): Generates values continuously.
+Stream.generate(() -> "EPAM").limit(5).forEach(System.out::println);
+
+Stream.iterate(): Generates sequence using previous value.
+Stream.iterate(1,n->n+1).limit(5).forEach(System.out::println);
+(Start=1)->(1+1=2)->(2+1=3)->(3+1=4)->(4+1=5)
+
+-------------------------------------------------------------------------------------------
+Method	        Purpose	                   Input	   Output
+filter()	Select matching items	   Stream	   Stream
+map()	        Transform item	           Stream	   Stream
+reduce()	Combine all values	   Stream	   Single Value
+collect()	Store results	           Stream	   List/Set/Map
+generate()	Generate infinite values   Supplier	   Infinite Stream
+iterate()	Generate sequence	   Previous Value  Infinite Stream

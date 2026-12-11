@@ -1,0 +1,122 @@
+Sequenced Collections (Java 21)
+
+Java 21 introduced Sequenced Collections to provide a common way to work with collections that maintain an order.
+
+Before Java 21:
+ArrayList
+LinkedList
+LinkedHashSet
+LinkedHashMap
+
+all maintained order, but there was no common API for accessing:
+
+Plain Text
+First Element
+Last Element
+Reverse Order
+
+Each collection had different methods. Java 21 solved this using:
+SequencedCollection
+SequencedSet
+SequencedMap
+Why Were Sequenced Collections Introduced?
+
+Suppose you have:
+LinkedHashSet<String> names =new LinkedHashSet<>();
+Before Java 21:
+Getting first element? Not straightforward. You had to:
+names.iterator().next(); // Ugly ❌
+
+Now:
+names.getFirst();
+
+New Interfaces Java introduced:
+SequencedCollection<E>
+
+Implemented by:
+ArrayList
+LinkedList
+ArrayDeque
+LinkedHashSet
+TreeSet
+
+(ordered collections)
+
+Also:
+SequencedSet<E>
+and
+SequencedMap<K,V>
+
+Key Methods
+Method	           Purpose
+getFirst()	Get first element
+getLast()	Get last element
+addFirst()	Add at beginning
+addLast()	Add at end
+removeFirst()	Remove first
+removeLast()	Remove last
+reversed()	Reverse view
+--------------------------------------------------------------------------------------------------------------------------------------
+ArrayList<String> names =new ArrayList<>();
+names.add("Rahul");
+names.add("Neha");
+names.add("Aman");
+System.out.println(names.getFirst());
+Internal Flow
+Index
+-----
+0 Rahul
+1 Neha
+2 Aman
+getFirst()-> Rahul
+-------------------------------------------------------------------------------------------------------------------------------------
+SequencedSet
+Before Java 21:LinkedHashSet
+
+preserved order but lacked standard methods.
+---------------------------------------------------------------------------------------------------------------------------------------
+SequencedMap
+Perhaps the most important addition.
+Before Java 21
+LinkedHashMap<String,Integer>
+maintained order.
+But accessing first/last entry wasn't easy.
+
+Java 21
+LinkedHashMap<String,Integer> map =new LinkedHashMap<>();
+map.put("Rahul",90);
+map.put("Neha",95);
+map.put("Aman",85);
+System.out.println(map.firstEntry());//Rahul=90
+-----------------------------------------------------------------------------------------------------------------------------------------
+Real Use Case: Cache
+
+Suppose:
+LinkedHashMap stores recently accessed users. Need oldest cached user:
+
+Java
+cache.firstEntry(); 
+cache.lastEntry();//Need newest cached user:
+
+Very useful for:
+LRU Cache
+Browser History
+Session Tracking
+---------------------------------------------------------------------------------------------------------------------------------------
+TreeMap Maintains:Sorted Order
+----------------------------------------------------------------------------------------------------------------------------------
+Collection Side
+getFirst()
+getLast()
+addFirst()
+addLast()
+removeFirst()
+removeLast()
+reversed()
+
+Map Side
+firstEntry()
+lastEntry()
+pollFirstEntry()
+pollLastEntry()
+reversed()

@@ -1,0 +1,60 @@
+public class JavaTester {
+
+   public static void main(String args[]) {
+      JavaTester tester = new JavaTester();
+	
+      MathOperation addition = (int a, int b) -> a + b;  //with type declaration	
+      MathOperation subtraction = (a, b) -> a - b; //with out type declaration
+      MathOperation multiplication = (int a, int b) -> { return a * b; };  //with return statement along with curly braces
+      MathOperation division = (int a, int b) -> a / b; //without return statement and without curly braces
+		
+      System.out.println("10 + 5 = " + tester.operate(10, 5, addition));
+      System.out.println("10 - 5 = " + tester.operate(10, 5, subtraction));
+      System.out.println("10 x 5 = " + tester.operate(10, 5, multiplication));
+      System.out.println("10 / 5 = " + tester.operate(10, 5, division));
+		
+      
+      GreetingService greetService1 = message -> System.out.println("Hello " + message); //without parenthesis
+      GreetingService greetService2 = (message) -> System.out.println("Hello " + message);//with parenthesis
+		
+      greetService1.sayMessage("Mahesh");
+      greetService2.sayMessage("Suresh");
+   }
+	
+   interface MathOperation {
+      int operation(int a, int b);
+   }
+	
+   interface GreetingService {
+      void sayMessage(String message);
+   }
+	
+   private int operate(int a, int b, MathOperation mathOperation) {
+      return mathOperation.operation(a, b);
+   }
+}
+
+----------------------------------------------------------------------------------------------------------------
+public class JavaTester {
+
+   public static void main(String args[]) {
+	   List<String> list = new ArrayList<>();
+	   list.add("java");
+	   list.add("html");
+	   list.add("python");
+      
+	   
+	   list.forEach(i -> System.out.println(i)); // print the list using a lambda expression
+	   
+	   List<Integer> numbers = new ArrayList<>();
+	   numbers.add(1);
+	   numbers.add(2);
+	   numbers.add(3);
+	   System.out.println(numbers);
+	   
+	   // filter the list using a lambda expression
+	   //removeIf method of list object where we can checking  if number is divisible by 2 or not	  
+	   numbers.removeIf( n -> n%2 != 0);
+	   System.out.println(numbers);
+   }
+}

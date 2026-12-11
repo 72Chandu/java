@@ -1,0 +1,121 @@
+Unnamed Patterns and Variables (_) in Java (Java 21/22+)
+
+Unnamed Variables and Patterns allow us to use _ when a variable exists only because Java requires it, but we don't actually need to use it.
+
+Before this feature, we had to create variables that were never used.
+
+Example:
+for(String name : names) {
+// name is never used
+System.out.println("Processing...");
+}
+
+The variable exists, but we don't need it.
+
+Java now allows:
+for(String _ : names) {
+System.out.println("Processing...");
+}
+
+The _ means:"I know there is a value here,but I don't care about it."
+ 
+Why Do We Need It?
+
+Many times in real projects:
+Pattern Matching
+Exception Handling
+Loops
+Lambda Parameters
+Switch Cases
+
+require variables that are never used.
+
+This creates warnings: Variable is never used
+Unnamed variables solve this problem.
+
+
+Suppose:
+Object obj = "EPAM";
+Pattern Matching
+if(obj instanceof String str) {
+System.out.println("String Found");
+}
+Notice:'str' is never used.
+
+Compiler View: Variable str created But never used Unnecessary variable.
+
+Solution with _
+if(obj instanceof String _) {
+System.out.println("String Found");
+}
+
+Now Java understands: Check type only. No need for variable.
+Internal Meaning
+if(obj instanceof String _)
+means:Is obj a String ? -> YES -> Continue , NO -> Skip
+
+No variable creation.
+
+Unnamed Variable
+case String _
+Cannot be used.
+System.out.println(_); // Compile Error ❌
+
+-------------------------------------------------------------------------------------------------------------------------------------
+Pattern Matching in Switch
+
+One of the most useful scenarios.
+
+Before
+switch(obj) {
+case String str ->System.out.println("String Found");
+default -> {}
+}
+
+Here:str are never used.
+
+After
+switch(obj) {
+case String _ ->System.out.println("String Found");
+default -> {}
+}
+Cleaner.
+-----------------------------------------------------------------------------------------------------------------------------------
+Exception Handling Example
+
+Before:
+
+try {
+ 
+process();
+ 
+}
+catch(Exception e) {
+System.out.println("Something Failed");
+}
+
+Notice:e  never used.
+
+With unnamed variable:
+try {
+process();
+ 
+}
+catch(Exception _) {
+System.out.println("Something Failed");
+}
+
+Much cleaner.
+--------------------------------------------------------------------------------------------------------------------------------------
+Lambda Example
+
+Suppose callback gives a parameter.
+
+We don't need it.
+
+Before
+button.addActionListener(event -> refreshPage());
+event is unused.
+
+After
+button.addActionListener(_ -> refreshPage());

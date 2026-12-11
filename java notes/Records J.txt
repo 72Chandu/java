@@ -1,0 +1,137 @@
+Records in Java (Java 14 Preview, Java 16 Stable)
+
+A Record is a special type of class introduced to reduce boilerplate code when creating immutable data objects.
+
+Before Records, we often created classes whose only purpose was to hold data.
+
+For such classes, we usually needed:
+Constructor
+Getters
+toString()
+equals()
+hashCode()
+Java Records generate all of these automatically.
+
+Why Records?
+Before Records:
+
+class Employee {
+private final int id;
+private final String name;
+private final double salary;
+public Employee(int id,String name,double salary) {
+this.id = id;
+this.name = name;
+this.salary = salary;
+}
+public int getId() {return id;}
+public String getName() {return name;}
+
+Same Using Record
+record Employee(int id,String name,double salary) {}
+
+java automatically creates:
+
+private final int id;
+private final String name;
+private final double salary;
+
+Employee(int id,String name,double salary)
+
+id()
+name()
+salary()
+
+toString()
+equals()
+hashCode()
+
+EX:
+record Employee(
+        int id,
+        String name,
+        double salary
+) {}
+public class Main {
+    public static void main(String[] args) {
+        Employee e1 =new Employee(101,"raja",85000);
+        Employee e2 =new Employee(101,"raja",85000);
+        System.out.println(e1);//Employee[id=101, name=raja,salary=85000.0]
+        System.out.println(e1.id());
+        System.out.println(e1.name());
+        System.out.println(e1.salary());
+        System.out.println(e1.equals(e2));//true,java automatically compares id,name
+
+        System.out.println(e1.hashCode());/Same hashcode
+        
+        e1.name = "Aman";//Compile Error ❌ because private final String name;
+
+    }
+}
+-----------------------------------------------------------------------------------------
+A Record automatically gets a constructor. But we can customize validation.
+record Employee(
+        int id,
+        String name
+) {
+    public Employee {
+        if(id <= 0) {
+            throw new IllegalArgumentException( "Invalid Employee Id");
+        }
+        if(name == null ||name.isBlank()) {
+            throw new IllegalArgumentException("Invalid Name");
+        }
+    }
+}
+------------------------------------------------------------------------------------------
+Many beginners think records can only store data.
+Wrong:Records can contain methods.
+
+record Employee(
+        String name,
+        double salary
+) {
+    public double yearlySalary() {
+        return salary * 12;
+    }
+    static String company ="EPAM";  //static methode are allowed
+}
+
+Employee emp =new Employee("Rahul", 50000);
+System.out.println(emp.yearlySalary());
+System.out.println(Employee.company);
+
+-------------------------------------------------------------------------------------------
+Can Implement Interface
+
+interface Printable {
+    void print();
+}
+record Employee(
+        int id,
+        String name
+) implements Printable {
+    @Override
+    public void print() {
+        System.out.println(name);
+    }
+}
+------------------------------------------------------------------------------------------
+
+Cannot Extend Class❌
+record Employee(
+int id
+) extends Person{}
+
+
+
+
+
+
+
+
+
+
+
+
+

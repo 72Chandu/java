@@ -23,10 +23,14 @@
     <mapping directory="$PROJECT_DIR$/2.3-polymorphism-in-transportation" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/2.3-treemap-for-sorted-student-data" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/2.4-arraydeque-for-browser-history-simulation" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/2.5-comparator-for-sorting-employee-records" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/3.1-iterator-for-removing-elements" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/3.1-text-compression-simulation" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/3.2-dynamic-polymorphism-in-a-notification-system" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/3.2-treeset-for-sorted-product-data" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/3.3-linkedhashmap-for-caching-system" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/3.4-priorityqueue-for-task-scheduling" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/3.5-custom-sorting-with-comparable" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/project" vcs="Git" />
   </component>
 </project>

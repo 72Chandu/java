@@ -1,0 +1,155 @@
+Functional Interfaces in Java 8+
+
+A Functional Interface is an interface that contains exactly one abstract method.
+Java introduced functional interfaces to support Lambda Expressions and the Stream API.
+
+Why Functional Interfaces?
+
+Before Java 8:
+Runnable runnable = new Runnable() {
+    @Override
+    public void run() {
+        System.out.println("Running...");
+    }
+};
+
+After Java 8:
+Runnable runnable = () -> System.out.println("Running...");
+
+The lambda expression works because Runnable is a functional interface.
+
+Characteristics of Functional Interfaces
+✅ Only one abstract method
+✅ Can have multiple default methods
+✅ Can have multiple static methods
+✅ Can have methods from Object class
+
+@FunctionalInterface
+interface Calculator {
+    int calculate(int a, int b);
+
+    default void show() {
+        System.out.println("Calculator");
+    }
+
+    static void info() {
+        System.out.println("Utility Method");
+    }
+}
+
+Java provides many built-in functional interfaces in:
+Interface	Method	           Purpose	         Real Example
+Predicate	test()	        Condition  Check	Age validation
+Function<T,R>	apply()	        Data transformation	Salary calculation
+Consumer	accept()	Consume data	        Logging, Email sending
+Supplier	get()	        Provide data	        OTP generation
+Custom FI	Own method	Business logic	        Payment processing
+
+
+Predicate -> Test
+Function -> Transform
+Consumer -> Use
+Supplier -> Provide
+
+------------------------------------------------------------------------------------------
+1. Predicate: Used to test a condition.
+
+Method: boolean test(T t);
+
+Suppose a company wants to find employees eligible for promotion.
+
+Traditional Way
+if(employee.getExperience() >= 5) {
+// eligible
+}
+
+Using Predicate
+Predicate<Employee> eligible = emp -> emp.getExperience() >= 5;
+System.out.println(emp1.getName() + " : " + eligible.test(emp1));
+
+Used for:
+Product filtering
+User validation
+Age verification
+Loan eligibility checks
+Predicate Chaining
+
+and()
+Predicate<Integer> greaterThan18 = age -> age > 18;
+Predicate<Integer> lessThan60 = age -> age < 60;
+ 
+Predicate<Integer> validAge = greaterThan18.and(lessThan60);
+System.out.println(validAge.test(25)); //true
+
+or()
+Predicate<Integer> specialAge =age -> age < 18 || age > 60;
+
+negate()
+Predicate<Integer> adult = age -> age >= 18;
+Predicate<Integer> child = adult.negate();
+
+-----------------------------------------------------------------------------------
+2. Function<T,R>:   Used when you want to convert or transform data.
+R apply(T t); -> T → Input Type,  R → Return Type
+
+Real Use Case: Salary Calculation
+
+Ex: Function<Double, Double> finalSalary = salary -> salary + 10000;
+double result =finalSalary.apply(50000.0);
+
+
+Used extensively in:
+REST APIs
+Spring Boot DTO mapping
+Data conversion
+Report generation
+
+Function Chaining
+andThen()
+
+Function<Integer,Integer> multiply = n -> n * 2;
+Function<Integer,Integer> add = n -> n + 5;
+System.out.println( multiply.andThen(add).apply(10));  10->20->25 o/p=25
+
+compose()
+System.out.println(multiply.compose(add).apply(10)); 10->15->30 o/p=30
+---------------------------------------------------------------------------------------
+3. Consumer: Consumes data. No return value.
+Method: void accept(T t);
+
+Real Use Case: Logging, Email Sending, Notification Sending, Audit Logging
+Consumer<String> print = name -> System.out.println("Welcome " + name);
+print.accept("Chandrashekhar");//Welcome Chandrashekhar
+
+
+Consumer Chaining
+Consumer<String> first = name -> System.out.println("Hello " + name);
+Consumer<String> second = name -> System.out.println("Welcome " + name);
+first.andThen(second).accept("Rahul"); //Hello Rahul     Welcome Rahul
+---------------------------------------------------------------------------------------
+4. Supplier: Opposite of Consumer. Takes no input. Returns data.
+Method:T get();
+
+Supplier<Integer> otpGenerator = () -> (int)(Math.random() * 1000000);
+System.out.println(otpGenerator.get());
+
+Database Connection
+Supplier<Connection> connectionSupplier = () -> createConnection();
+
+Token Generation
+Supplier<String> tokenGenerator = () -> UUID.randomUUID().toString();
+
+Default Configuration
+Supplier<Config> defaultConfig = Config::new;
+---------------------------------------------------------------------------------------
+Custom Functional Interface
+
+You can create your own functional interface.
+@FunctionalInterface
+interface Calculator {
+int calculate(int a, int b);
+}
+
+Using Lambda
+Calculator add =(a, b) -> a + b;
+System.out.println(add.calculate(10, 20));//30

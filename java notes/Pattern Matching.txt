@@ -1,0 +1,97 @@
+Pattern Matching for Switch (Java 21+)
+
+Before Java 21, we had to:
+
+Check type using instanceof
+Cast object
+Use object
+
+A lot of boilerplate code. Problem Before Pattern Matching
+
+Suppose a payment system receives:
+
+Object payment It can be:
+String
+Integer
+Double
+
+Traditional Approach
+public static void process(Object obj) {
+if(obj instanceof String) {
+String str = (String) obj;
+System.out.println("Length = " + str.length());
+}
+else if(obj instanceof Integer) {
+Integer num = (Integer) obj;
+System.out.println("Value = " + num);
+}
+}
+
+Notice: (instanceof) plus (Explicit Casting) Repeated everywhere.
+
+Modern Solution
+public static void process(Object obj) {
+switch(obj) {
+case String s -> System.out.println("Length = "+ s.length());
+case Integer i ->System.out.println("Value = "+ i);
+default ->System.out.println("Unknown Type");
+}
+}
+No manual casting. No explicit instanceof. Cleaner ✅
+----------------------------------------------------------------------------------------------------------------------------------------
+What is Pattern Matching?
+
+Look carefully: 'case String s' Java does two things automatically.
+
+Step 1: Checks:obj instanceof String
+Step 2: Creates variable: 'String s' automatically. So: case String s
+actually means:
+if(obj instanceof String) {
+String s = (String)obj;
+}
+---------------------------------------------------------------------------------------------------------------------------------------
+Ex:
+Example: Product Search System
+Product Classes
+record Book(String title) {}
+record Mobile(String brand) {}
+record Laptop(String model) {}
+
+Process Products
+public static void display(Object product) {
+switch(product) {
+case Book b ->System.out.println("Book : "+ b.title());
+case Mobile m ->System.out.println("Mobile : "+ m.brand());
+case Laptop l ->System.out.println("Laptop : "+ l.model());
+default ->System.out.println("Unknown");
+}
+
+Guards (when Clause):Sometimes checking type is not enough. Need additional conditions.
+Object obj = "Java";
+switch(obj) {
+case String s when s.length() > 3 -> System.out.println("Long String");
+default ->System.out.println("Unknown");
+}
+
+Flow:Value: "Java" -> Is String? ->YES ->Length > 3 ? ->YES -> Print Long String
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+sealed interface Shape permits Circle,Rectangle {
+}
+
+record Circle( double radius) implements Shape {
+}
+
+record Rectangle(double length,double width) implements Shape {
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Shape shape =new Circle(5);
+        double area = switch(shape) {
+            case Circle c ->Math.PI *c.radius() *c.radius();
+            case Rectangle r ->r.length() * r.width();
+        };
+        System.out.println(area);
+    }
+}

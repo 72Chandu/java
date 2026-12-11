@@ -1,0 +1,156 @@
+Java 8 Optional Class
+Accessing a null reference can cause a NullPointerException. The Optional class provides methods to handle absent values explicitly.
+
+Ex: Without Optional
+String[] words = new String[10];
+String word = words[5].toLowerCase(); // Access a null element
+System.out.println(word); //NullPointerException
+
+Ex:Using Optional
+String[] words = new String[10];
+// Handle a potentially null value
+String result = Optional.ofNullable(words[5]).map(String::toLowerCase).orElse("Word is null");
+ System.out.println(result);
+
+Explanation:
+ofNullable() creates an empty Optional because words[5] is null.
+map() converts the value to lowercase only if it is present.
+orElse() returns the default message when no value exists
+
+
+Optional<String> empty = Optional.empty();// Create an empty Optional
+Optional<String> value = Optional.of("GeeksforGeeks"); // Create an Optional with a value
+Optional<String> nullable = Optional.ofNullable(null);//Create an Optional from a nullable value
+
+System.out.println(empty);
+System.out.println(value);
+
+// Retrieve values safely
+System.out.println(nullable.orElse("Default Value"));
+System.out.println(value.orElseThrow());
+
+Employee may or may not have:
+Email
+Manager
+Address
+Phone Number
+
+Optional<String> name = Optional.of("Rahul");
+
+         Value Checking Methods
+Method	                    Purpose
+name.isPresent()	Check if value exists
+name.isEmpty()	        Check if value absent
+name.ifPresent()	Execute code only if value exists
+
+
+    Value Retrieval Methods
+Method	           Purpose
+name.get()	        Get value
+name.orElse()	Return default value
+name.orElseGet()	Generate default value lazily
+name.orElseThrow()	Throw exception if missing
+
+        Transformation Methods
+Method	                        Purpose
+name.map()	        Transform value
+name.flatMap()	        Transform Optional without nesting
+
+
+import java.util.Optional;
+class Employee {
+    private String email;
+    public Employee(String email) {
+        this.email = email;
+    }
+    public String getEmail() {
+        return email;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+
+        // Optional containing Employee object
+        Optional<Employee> employee = Optional.of(new Employee("chandra@epam.com"));
+
+        // map() takes Employee from Optional<Employee> then calls getEmail()
+        // Employee -> String
+
+        // map() automatically wraps result into Optional<String>
+        Optional<String> email = employee.map(Employee::getEmail);
+        System.out.println(email);
+    }
+}
+
+
+Example 2: Why map() Fails Sometimes
+class Employee {
+    private String email;
+    public Employee(String email) {
+        this.email = email;
+    }
+    public Optional<String> getEmail() { // Returns Optional<String>
+        return Optional.ofNullable(email);
+    }
+}
+
+Optional<Employee> employee = Optional.of(new Employee("chandra@epam.com"));
+Optional<Optional<String>> email = employee.map(Employee::getEmail);
+System.out.println(email);//Optional[Optional[chandra@epam.com]]
+
+
+Example 3: flatMap()
+class Employee {
+    private String email;
+    public Employee(String email) {
+        this.email = email;
+    }
+    public Optional<String> getEmail() {
+        return Optional.ofNullable(email);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Optional<Employee> employee = Optional.of(new Employee("chandra@epam.com"));
+
+        // flatMap() knows that getEmail() already returns Optional
+        // therefore it DOES NOT create another Optional layer
+        Optional<String> email =employee.flatMap(Employee::getEmail);
+        System.out.println(email);
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

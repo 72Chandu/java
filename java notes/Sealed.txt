@@ -1,0 +1,120 @@
+A Sealed Class allows you to control who can extend or implement a class/interface.
+
+Before Java 17:
+class Vehicle {
+}
+
+Any developer could create:
+
+class Car extends Vehicle {}
+class Bike extends Vehicle {}
+class Bus extends Vehicle {}
+class Truck extends Vehicle {}
+
+Even classes you never intended. With Sealed Classes, you explicitly decide:
+Only these classes can inherit from me.
+
+Why Sealed Classes?
+Imagine you're developing a Payment System.
+
+You only support:
+Plain Text
+Credit Card
+UPI
+Net Banking
+
+You don't want someone creating:
+class BitcoinPayment extends Payment {}
+
+because your business doesn't support it.
+
+You can enforce:
+public sealed class Payment permits CreditCardPayment,UpiPayment,NetBankingPayment {
+}
+Now only these classes can inherit, if other extends it then it get Compile Error ❌
+
+final class UpiPayment extends Payment {
+}
+-------------------------------------------------------------------------------------------------------------------------------------
+Rules of Sealed Classes
+
+When a class extends a sealed class, it must declare one of:
+final
+sealed
+non-sealed
+---------------------------------------------------------------
+2. sealed: Continue restricting hierarchy.
+
+sealed class Car extends Vehicle permits SportsCar {
+}
+final class SportsCar extends Car {
+}
+--------------------------------------------------------------
+3. non-sealed: Removes restriction.
+
+non-sealed class Bike extends Vehicle {
+}
+--------------------------------------------------------------
+Now anyone can extend Bike.
+class SportsBike extends Bike {
+ 
+}
+-----------------------------------------------------------------------------------------------------------------------------------------
+Interfaces can also be sealed.
+
+public sealed interface Vehicle permits Car, Bike {
+
+}
+
+final class Car implements Vehicle {
+ 
+}
+final class Bike implements Vehicle {
+ 
+}
+Real Enterprise Example: Order Status System .Only possible statuses:
+Placed
+Packed
+Shipped
+Delivered
+------------------------------------------------------------------------------------------------------------------------------------------
+Sealed Class with Pattern Matching
+A very common Java 17+ use case.
+
+sealed interface Shape permits Circle,Rectangle {
+ 
+}
+record Circle(double radius) implements Shape {
+ 
+}
+record Rectangle(double length,double width)implements Shape {
+ 
+}
+------------------------------------------------------------------------------------------------------------------------------------------
+Difference Between final and sealed
+
+final class Employee {
+ 
+}
+Inheritance:Nobody can inherit
+
+
+sealed class Employee permits Manager, Developer {
+ 
+}
+Inheritance: Only selected classes can inherit
+------------------------------------------------------------------------------------------------------------------------------------------
+Difference Between Abstract and Sealed
+abstract class Vehicle {}
+
+Anyone can extend.
+class Car extends Vehicle {}
+class Bike extends Vehicle {}
+class Truck extends Vehicle {}
+
+No restriction.
+
+Sealed
+sealed class Vehicle permits Car,Bike {}
+
+Only: Car, Bike are Allowed.

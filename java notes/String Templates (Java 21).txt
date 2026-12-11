@@ -1,0 +1,34 @@
+String Templates (Java 21 Preview)
+
+String Templates were introduced to make string creation easier, safer, and more readable.
+
+Before String Templates, we used:
+
+String name = "Rahul";
+String message ="Welcome " + name;
+
+or
+String message =String.format("Welcome %s",name);
+
+Now Java provides:
+String message =STR."Welcome \{name}";
+
+ 
+String message ="Welcome " + name +", Your salary is "+ salary;
+
+Problems
+❌ Too many +
+❌ Hard to read
+❌ Easy to make mistakes
+
+Solution: String Templates
+ 
+String message =STR."Welcome \{name},Your salary is \{salary}";
+
+Basic Syntax: STR."Text \{expression}"
+
+Single Variable:STR."Welcome \{name}"
+Expression:STR."Sum = \{a+b}"
+Method Call:STR."\{name.toUpperCase()}"
+Multiline:STR."""Name : \{name}"""
+Conditional Logic:STR."\{salary > 50000? "Senior": "Junior"}"

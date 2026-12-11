@@ -1,0 +1,91 @@
+Method References in Java 8+
+
+A Method Reference is a shorter and cleaner way of writing a lambda expression when the lambda simply calls an existing method.
+
+Why Method References?
+names.forEach(name -> System.out.println(name));
+
+The lambda is doing nothing special. It is simply forwarding the argument to:System.out.println()
+
+Java allows shortening it: names.forEach(System.out::println);
+
+Lambda: Function<String,Integer> length =str -> str.length();
+Method Reference: Function<String,Integer> length = String::length;
+
+
+1. Static Method Reference
+Syntax: ClassName::staticMethod
+----------------------------------
+Without Method Reference
+Function<Integer, String> converter = number -> String.valueOf(number);
+
+With Method Reference
+Function<Integer, String> converter = String::valueOf;
+
+-----------------------------------
+Convert IDs to String.
+List<Integer> ids = List.of(101,102,103);
+ids.stream().map(String::valueOf).forEach(System.out::println);
+
+-----------------------------------
+Lambda
+Function<Double,Double> bonus = salary ->SalaryUtil.addBonus(salary);
+
+Method Reference
+Function<Double,Double> bonus = SalaryUtil::addBonus;
+-------------------------------------------------------------------------------------------
+2. Instance Method Reference
+
+Syntax: object::methodName
+
+Printer printer = new Printer();
+Consumer<String> consumer =printer::print;
+consumer.accept("Hello");
+
+
+Lambda: msg -> printer.print(msg)
+Method Reference: printer::print
+-------------------------------------------------------------------------------------------
+3. Instance Method Reference of Arbitrary Object
+Syntax: ClassName::instanceMethod
+
+Lambda: Function<String,Integer> length = str -> str.length();
+
+Method Reference: Function<String,Integer> length = String::length;
+System.out.println(length.apply("EPAM")); //4
+
+length.apply("EPAM"); => String::length => "EPAM".length()
+-------------------------------------------------------------------------------------------
+4. Constructor Reference
+Syntax: ClassName::new
+Used when lambda is only creating objects.
+
+Without Method Reference
+Supplier<Employee> supplier = () -> new Employee();
+
+With Method Reference
+Supplier<Employee> supplier = Employee::new;
+-------------------------------------------------------------------------------------------
+Convert String to Uppercase
+Lambda
+names.stream().map(name ->name.toUpperCase());
+
+Method Reference
+names.stream().map(String::toUpperCase);
+
+Extract Employee Name
+Lambda
+employees.stream().map(emp ->emp.getName());
+
+Method Reference
+employees.stream().map(Employee::getName);
+-------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
