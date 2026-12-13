@@ -3,6 +3,7 @@
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/1.1-basic-string-manipulation" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/1.1-filter-even-numbers-using-lambda-expressions" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/1.1-handle-division-by-zero-using-try-catch-finally" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/1.1-iterate-and-print-an-arraylist-of-employee-names" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/1.2-basic-hashset-for-unique-city-names" vcs="Git" />
@@ -31,6 +32,5 @@
     <mapping directory="$PROJECT_DIR$/3.3-linkedhashmap-for-caching-system" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/3.4-priorityqueue-for-task-scheduling" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/3.5-custom-sorting-with-comparable" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/project" vcs="Git" />
   </component>
 </project>
